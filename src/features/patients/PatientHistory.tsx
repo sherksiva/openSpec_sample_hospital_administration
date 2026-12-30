@@ -457,7 +457,7 @@ function PatientHistory() {
       {printSnapshot && createPortal(
         <section aria-label="Printable patient histories" className="patient-history-print-export">
           <header className="patient-history-print-header">
-            <h1>Cedar Grove Hospital · Patient histories</h1>
+            <h1>Sample Hospital · Patient histories</h1>
             <p>Generated at: <time dateTime={printSnapshot.generatedAt}>{formatExportDateTime(printSnapshot.generatedAt)}</time></p>
           </header>
           {printSnapshot.patients.length ? (

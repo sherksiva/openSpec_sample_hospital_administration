@@ -14,10 +14,10 @@ function AppLayout() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <NavLink className="brand" to="/" aria-label="Cedar Grove Hospital home">
+        <NavLink className="brand" to="/" aria-label="Sample Hospital home">
           <span className="brand-mark" aria-hidden="true">+</span>
           <span className="brand-copy">
-            <strong>Cedar Grove</strong>
+            <strong>Sample</strong>
             <small>Hospital</small>
           </span>
         </NavLink>
@@ -43,8 +43,7 @@ function AppLayout() {
         <Outlet />
       </main>
       <footer className="site-footer">
-        <span>Cedar Grove Hospital</span>
-        <span>Local demo register · Not for real patient information</span>
+        <span>Sample Hospital</span>
       </footer>
     </div>
   )

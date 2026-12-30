@@ -12,7 +12,7 @@ function HospitalDashboard() {
     <>
       <PageHeading
         description="A clear view of today's patient register and care-team availability."
-        eyebrow="Welcome to Cedar Grove"
+        eyebrow="Welcome to Sample Hospital"
         title="Hospital at a glance"
       />
       {records ? (

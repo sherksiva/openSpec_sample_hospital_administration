@@ -1,4 +1,4 @@
-# Cedar Grove Hospital Activities
+# Sample Hospital Activities
 
 A clean, responsive React application for a small hospital register. It provides doctor availability, patient registration and lookup, doctor assignment, and dated patient history.
 
@@ -22,6 +22,62 @@ Open the local URL printed by Vite. To run checks or create a production build:
 npm test
 npm run build
 ```
+
+## Application walkthrough
+
+The screenshots below show the main hospital workflows in the browser. Use the linked routes to open the corresponding page while the app is running locally.
+
+### Hospital dashboard
+
+<img src="src/assets/Hospital_home.png" width="900" alt="Hospital dashboard with patient totals, doctor availability, care-team roster, and quick actions">
+
+**Route:** `/`
+
+The dashboard provides a summary of the register and care-team availability, plus quick links to patient and history workflows.
+
+### Doctor directory
+
+<img src="src/assets/Doctor_directory.png" width="900" alt="Doctor directory showing available and unavailable doctors">
+
+**Route:** `/doctors`
+
+The directory lists the care team and lets staff change each doctor's availability.
+
+<img src="src/assets/Add_Doctor.png" width="900" alt="Add doctor form for name, type, and availability">
+
+**Route:** `/doctors/new`
+
+The add-doctor form collects the doctor's name, specialty or type, and availability.
+
+### Patient entry and lookup
+
+<img src="src/assets/Patient_Entry.png" width="900" alt="Patient entry page with patient ID lookup and patient register">
+
+**Route:** `/patients/lookup`
+
+Patient entry supports lookup by ID, search by name, doctor filtering, and doctor assignment.
+
+<img src="src/assets/Patient_Lookup.png" width="900" alt="Patient lookup showing selected patient details and export history">
+
+**Route:** `/patients/lookup`
+
+Selecting a patient reveals their details, assigned doctor, export history, and assignment controls.
+
+### Patient history
+
+<img src="src/assets/Patient_history_add_edit.png" width="900" alt="Patient history page with monitoring entry form and dated history records">
+
+**Route:** `/patients/history`
+
+The history page supports dated monitoring notes, optional medicine details, editing, and deletion.
+
+### Print patient histories
+
+<img src="src/assets/Print_patient_history.png" width="900" alt="Browser print dialog for saving the patient history export as a PDF">
+
+**Route:** `/patients/history`
+
+The print workflow opens the browser print dialog for PDF or printer output and records successful exports in patient details.
 
 ## Current features
 

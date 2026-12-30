@@ -1,3 +1,4 @@
+import { Suspense } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { useRecords } from '../app/useRecords'
 
@@ -40,7 +41,30 @@ function AppLayout() {
             {storageError} Refresh the page after resolving the browser storage issue.
           </p>
         )}
-        <Outlet />
+        <Suspense
+          fallback={(
+            <section className="route-loading" role="status" aria-live="polite" aria-busy="true">
+              <div className="route-loading-message">
+                <span className="route-loading-indicator" aria-hidden="true" />
+                <div>
+                  <p className="eyebrow">Preparing your view</p>
+                  <p className="route-loading-label">Loading page...</p>
+                </div>
+              </div>
+              <div className="route-loading-skeleton" aria-hidden="true">
+                <span className="route-loading-skeleton-heading" />
+                <span className="route-loading-skeleton-line" />
+                <div>
+                  <span className="route-loading-skeleton-card" />
+                  <span className="route-loading-skeleton-card" />
+                  <span className="route-loading-skeleton-card" />
+                </div>
+              </div>
+            </section>
+          )}
+        >
+          <Outlet />
+        </Suspense>
       </main>
       <footer className="site-footer">
         <span>Sample Hospital</span>

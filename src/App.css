@@ -108,8 +108,97 @@
 }
 
 .route-loading {
-  padding: 32px 0;
+  min-height: 288px;
+  padding: clamp(24px, 5vw, 44px);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 40px;
   color: var(--text-muted);
+  background: linear-gradient(125deg, #f1f8f6, #fff 82%);
+  border: 1px solid #dcebe6;
+  border-radius: 18px;
+}
+
+.route-loading-message {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.route-loading-indicator {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border: 3px solid #cfe5df;
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: route-loading-spin 900ms linear infinite;
+}
+
+.route-loading-label {
+  margin: 7px 0 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 650;
+}
+
+.route-loading-skeleton {
+  display: grid;
+  gap: 13px;
+}
+
+.route-loading-skeleton span {
+  display: block;
+  background: linear-gradient(90deg, #e2ece8 20%, #f5f8f7 50%, #e2ece8 80%);
+  background-size: 200% 100%;
+  border-radius: 8px;
+  animation: route-loading-shimmer 1.7s ease-in-out infinite;
+}
+
+.route-loading-skeleton-heading {
+  width: 48%;
+  height: 18px;
+}
+
+.route-loading-skeleton-line {
+  width: 76%;
+  height: 10px;
+}
+
+.route-loading-skeleton > div {
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.route-loading-skeleton-card {
+  min-height: 86px;
+  border: 1px solid #e4eeea;
+}
+
+@keyframes route-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes route-loading-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-loading-indicator,
+  .route-loading-skeleton span {
+    animation: none;
+  }
+
+  .route-loading-skeleton span {
+    background-position: 50% 50%;
+  }
 }
 
 .storage-error {
@@ -908,6 +997,21 @@
 }
 
 @media (max-width: 680px) {
+  .route-loading {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding: 23px;
+  }
+
+  .route-loading-skeleton > div {
+    gap: 8px;
+  }
+
+  .route-loading-skeleton-card {
+    min-height: 66px;
+  }
+
   .site-header {
     width: calc(100% - 32px);
     align-items: flex-start;

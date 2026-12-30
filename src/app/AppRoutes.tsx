@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '../components/AppLayout'
 
@@ -21,18 +21,16 @@ function NotFoundPage() {
 
 export function AppRoutes() {
   return (
-    <Suspense fallback={<div className="route-loading" role="status">Loading page...</div>}>
-      <Routes>
-        <Route element={<AppLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path="patients/new" element={<PatientRegisterPage />} />
-          <Route path="patients/lookup" element={<PatientLookupPage />} />
-          <Route path="doctors" element={<DoctorDirectoryPage />} />
-          <Route path="doctors/new" element={<DoctorAddPage />} />
-          <Route path="patients/history" element={<PatientHistoryPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </Suspense>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<HomePage />} />
+        <Route path="patients/new" element={<PatientRegisterPage />} />
+        <Route path="patients/lookup" element={<PatientLookupPage />} />
+        <Route path="doctors" element={<DoctorDirectoryPage />} />
+        <Route path="doctors/new" element={<DoctorAddPage />} />
+        <Route path="patients/history" element={<PatientHistoryPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   )
 }

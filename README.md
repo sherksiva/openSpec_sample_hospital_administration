@@ -1,0 +1,81 @@
+# Cedar Grove Hospital Activities
+
+A clean, responsive React application for a small hospital register. It provides doctor availability, patient registration and lookup, doctor assignment, and dated patient history.
+
+> **Demo limitation:** This application stores data in the current browser only. It has no sign-in, server, backup, or cross-device sync and is not suitable for real patient information.
+
+## Requirements
+
+- Node.js 20.19+ or 22.12+
+- npm
+
+## Run locally
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite. To run checks or create a production build:
+
+```sh
+npm test
+npm run build
+```
+
+## Current features
+
+- **Dashboard (`/`)** shows registered patient count, available/unavailable doctor totals, the doctor roster, and quick links to common workflows.
+- **Doctor directory (`/doctors`)** begins with five sample doctors, shows specialty and availability, and lets staff mark doctors available or unavailable.
+- **Add doctor (`/doctors/new`)** collects the doctor's name, type, and availability with basic required-field validation.
+- **Register a patient (`/patients/new`)** collects name, date of birth, and contact number, then creates and displays a unique patient ID.
+- **Patient entry (`/patients/lookup`)** finds a patient by ID, offers registration for unknown IDs, searches by name, filters by assigned doctor, and lets staff assign a doctor.
+- **Patient history (`/patients/history`)** searches patients by name, then displays dated monitoring notes and recorded medicine details. New entries default to today's date (which staff can change) and automatically capture and display the local time as **Event time** when saved. The time is not manually editable. Each saved entry can be edited or deleted using its Manage controls; older entries without a recorded time remain readable. Entries may share a date and remain separate. Notes may include optional medicine name, dose, and instructions. Staff can print all patient histories and use the browser print dialog to save them as a PDF; each successful export is timestamped and added to every patient's export history.
+- **Patient export history** is available in the Patient details panel, newest first. Export history timestamps are stored with each patient in this browser.
+
+Medicine information is displayed as user-entered history only; the app does not recommend or interpret treatment.
+
+## Project structure
+
+| File or folder | Purpose |
+| --- | --- |
+| `index.html` | Browser document title, viewport, and React mount element. |
+| `package.json` | App dependencies and the `dev`, `test`, and `build` commands. |
+| `package-lock.json` | Reproducible npm dependency versions for `npm ci`. |
+| `vite.config.ts` | Vite React plugin and Vitest browser-like test environment. |
+| `tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json` | TypeScript settings for the app and Vite configuration. |
+| `src/main.tsx` | Mounts the React application and global stylesheet. |
+| `src/App.tsx` | Browser router entry for the app. |
+| `src/app/AppRoutes.tsx` | Lazy-loaded page routes and the route loading/not-found states. |
+| `src/app/RecordsProvider.tsx` | Loads and updates shared app records and exposes visible storage failures. |
+| `src/app/recordsContext.ts` | Shared type and React context for loaded records and update actions. |
+| `src/app/useRecords.ts` | Guarded hook for reading and updating the record context. |
+| `src/app/RecordsProvider.test.tsx` | Verifies browser-storage read failures are shown to the user. |
+| `src/app/HospitalWorkflow.test.tsx` | Verifies registration, doctor assignment, history, dashboard updates, and persistence across reload. |
+| `src/components/AppLayout.tsx` | Shared Cedar Grove branding, navigation, page outlet, and demo disclaimer. |
+| `src/components/PageHeading.tsx` | Shared heading layout for route pages. |
+| `src/pages/HomePage.tsx` | Lazy route entry for the dashboard. |
+| `src/pages/DoctorDirectoryPage.tsx`, `src/pages/DoctorAddPage.tsx` | Lazy route entries for the doctor directory and add form. |
+| `src/pages/PatientRegisterPage.tsx`, `src/pages/PatientLookupPage.tsx`, `src/pages/PatientHistoryPage.tsx` | Lazy route entries for patient workflows. |
+| `src/features/dashboard/HospitalDashboard.tsx` | Dashboard summary cards, doctor status list, and quick actions. |
+| `src/features/dashboard/HospitalDashboard.test.tsx` | Tests dashboard totals, roster, and navigation. |
+| `src/features/doctors/DoctorDirectory.tsx` | Doctor cards and availability controls. |
+| `src/features/doctors/DoctorForm.tsx` | Validated form for adding a doctor. |
+| `src/features/doctors/types.ts` | Doctor and availability types. |
+| `src/features/doctors/seedDoctors.ts` | Five sample doctors used for first-run initialization. |
+| `src/features/doctors/DoctorFeatures.test.tsx` | Tests seeded directory data, availability updates, and doctor validation. |
+| `src/features/patients/PatientRegistrationForm.tsx` | Validated patient registration and generated-ID confirmation. |
+| `src/features/patients/PatientLookup.tsx` | Patient ID/name lookup, doctor filter, and assignment workflow. |
+| `src/features/patients/PatientHistory.tsx` | Dated monitoring and recorded medicine entry form and history display. |
+| `src/features/patients/types.ts` | Patient and dated history record types. |
+| `src/features/patients/PatientRegistry.test.tsx` | Tests registration, ID lookup, assignment, and patient filtering. |
+| `src/features/patients/PatientHistory.test.tsx` | Tests empty/populated history, validation, and reload persistence. |
+| `src/services/recordStore.ts` | Versioned local-storage read/write and first-run doctor seeding. |
+| `src/services/recordStore.test.ts` | Tests record seeding, persistence, invalid data, and storage errors. |
+| `src/services/ids.ts` | Shared ID generator for app records. |
+| `src/App.css` | Shared app shell, navigation, heading, and responsive layout styles. |
+| `src/index.css` | Global reset, typography, color tokens, and focus styles. |
+| `src/App.test.tsx` | Route rendering, navigation, and not-found tests. |
+| `public/` | Static files served as-is by Vite. |
+
+Route-level page files are intentionally small entry points; domain behavior lives in `src/features/`, while shared navigation and browser persistence live in `src/components/` and `src/services/`.

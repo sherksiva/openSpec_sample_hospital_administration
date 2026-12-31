@@ -43,17 +43,27 @@ Select Doctor or Patient, then choose an existing doctor-directory entry or regi
 
 ### Book an appointment
 
+<img src="src/assets/Book_appoinments.png" width="900" alt="Patient appointment booking screen with doctor selection, date, and available time slots">
+
 **Route:** `/appointments/book`
 
 After signing in as a registered patient, choose a doctor and date to see open 30-minute slots on weekdays from 9:00 AM through 5:30 PM (ending at 6:00 PM) India Standard Time. Doctors marked unavailable, weekends, and slots already booked or completed are not bookable. Patients may include an optional note that the doctor sees with the appointment.
 
 ### My appointments
 
+<img src="src/assets/Appointment_timings.png" width="900" alt="Patient appointment updates with declined appointments and acknowledgement actions">
+
 **Route:** `/appointments/mine`
 
 Signed-in patients can review their own booked, completed, or declined appointments here. Declined appointments and doctor messages remain in this history after acknowledgement. Unacknowledged declines also appear as in-app alerts with an acknowledgement action, and the My appointments navigation item shows their count. Alerts and acknowledgement state persist in this browser-local demo; no email, SMS, or push notification is sent.
 
 ### Doctor appointments
+
+<img src="src/assets/Appoinments.png" width="900" alt="Doctor appointments screen showing a booked patient visit and appointment actions">
+
+<img src="src/assets/Appoinment_Reply.png" width="900" alt="Doctor appointment decline form with an optional message for the patient">
+
+<img src="src/assets/Appoinment_Messages.png" width="900" alt="Doctor appointments screen showing declined appointments and saved patient and doctor messages">
 
 **Route:** `/appointments`
 

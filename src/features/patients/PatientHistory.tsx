@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
 import { useRecords } from '../../app/useRecords'
+import { Field, Form, Input, Select, Textarea } from '../../components/FormControls'
 import PageHeading from '../../components/PageHeading'
 import { createRecordId } from '../../services/ids'
 import type { Patient, PatientHistoryEntry } from './types'
@@ -254,9 +255,8 @@ function PatientHistory() {
             </button>
           </div>
           <div className="history-patient-select">
-            <label className="field">
-              <span>Search patient by name</span>
-              <input
+            <Field label="Search patient by name">
+              <Input
                 onChange={(event) => {
                   setPatientQuery(event.target.value)
                   setSelectedPatientOverride({ id: '' })
@@ -266,10 +266,9 @@ function PatientHistory() {
                 placeholder="Type a patient name"
                 value={patientQuery}
               />
-            </label>
-            <label className="field">
-              <span>Select patient</span>
-              <select
+            </Field>
+            <Field label="Select patient">
+              <Select
                 onChange={(event) => {
                   setSelectedPatientOverride({ id: event.target.value })
                   cancelEdit()
@@ -282,8 +281,8 @@ function PatientHistory() {
                 {matchingPatients.map((patient) => (
                   <option key={patient.id} value={patient.id}>{patient.fullName} · {patient.id}</option>
                 ))}
-              </select>
-            </label>
+              </Select>
+            </Field>
           </div>
 
           {selectedPatient ? (
@@ -295,49 +294,44 @@ function PatientHistory() {
                     <p>For {selectedPatient.fullName}</p>
                   </div>
                 </div>
-                <form className="record-form" noValidate onSubmit={handleSubmit}>
-                  <label className="field">
-                    <span>Entry date</span>
-                    <input
+                <Form className="record-form" noValidate onSubmit={handleSubmit}>
+                  <Field label="Entry date">
+                    <Input
                       aria-required="true"
                       onChange={(event) => setDate(event.target.value)}
                       type="date"
                       value={date}
                     />
-                  </label>
-                  <label className="field">
-                    <span>Monitoring note</span>
-                    <textarea
+                  </Field>
+                  <Field label="Monitoring note">
+                    <Textarea
                       aria-required="true"
                       onChange={(event) => setObservation(event.target.value)}
                       placeholder="Record the patient's monitoring details"
                       value={observation}
                     />
-                  </label>
+                  </Field>
                   <fieldset className="medicine-fields">
                     <legend>Medicine details <span>(optional)</span></legend>
                     <p>Record only the details provided by the care team. This app does not give medical advice.</p>
-                    <label className="field">
-                      <span>Medicine name</span>
-                      <input
+                    <Field label="Medicine name">
+                      <Input
                         onChange={(event) => setMedicineName(event.target.value)}
                         value={medicineName}
                       />
-                    </label>
-                    <label className="field">
-                      <span>Dose</span>
-                      <input
+                    </Field>
+                    <Field label="Dose">
+                      <Input
                         onChange={(event) => setDose(event.target.value)}
                         value={dose}
                       />
-                    </label>
-                    <label className="field">
-                      <span>Instructions</span>
-                      <textarea
+                    </Field>
+                    <Field label="Instructions">
+                      <Textarea
                         onChange={(event) => setInstructions(event.target.value)}
                         value={instructions}
                       />
-                    </label>
+                    </Field>
                   </fieldset>
                   {validationError && <p className="form-error" role="alert">{validationError}</p>}
                   {savedNotice && <p className="success-inline" role="status">{savedNotice}</p>}
@@ -351,7 +345,7 @@ function PatientHistory() {
                       </button>
                     )}
                   </div>
-                </form>
+                </Form>
               </section>
 
               <section className="history-list-panel" aria-labelledby="history-list-title">

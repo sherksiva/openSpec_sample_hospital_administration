@@ -159,6 +159,64 @@ describe('patient registry', () => {
     expect(within(patientList).getByText('Sam Rivera')).toBeInTheDocument()
   })
 
+  it('filters the patient list by partial ID and combines active filters', async () => {
+    const records = loadRecords(window.localStorage)
+    saveRecords({
+      ...records,
+      patients: [
+        {
+          id: 'CGH-ALPHA-001',
+          fullName: 'Taylor Quinn',
+          dateOfBirth: '1984-05-09',
+          phone: '555-0137',
+          doctorId: 'doctor-maya-chen',
+          createdAt: '2025-01-02T10:00:00.000Z',
+          history: [],
+        },
+        {
+          id: 'CGH-BETA-002',
+          fullName: 'Taylor Stone',
+          dateOfBirth: '1986-07-11',
+          phone: '555-0138',
+          doctorId: 'doctor-maya-chen',
+          createdAt: '2025-01-03T10:00:00.000Z',
+          history: [],
+        },
+        {
+          id: 'CGH-ALPHA-003',
+          fullName: 'Riley Quinn',
+          dateOfBirth: '1991-02-14',
+          phone: '555-0139',
+          doctorId: null,
+          createdAt: '2025-01-04T10:00:00.000Z',
+          history: [],
+        },
+      ],
+    }, window.localStorage)
+
+    renderAt('/patients/lookup')
+
+    const patientList = screen.getByRole('region', { name: 'Patient register' })
+    const idFilter = await screen.findByLabelText('Filter by patient ID')
+    fireEvent.change(idFilter, { target: { value: 'aLpHa' } })
+    expect(within(patientList).getByText('Taylor Quinn')).toBeInTheDocument()
+    expect(within(patientList).getByText('Riley Quinn')).toBeInTheDocument()
+    expect(within(patientList).queryByText('Taylor Stone')).not.toBeInTheDocument()
+
+    fireEvent.change(screen.getByLabelText('Search by patient name'), { target: { value: 'taylor' } })
+    fireEvent.change(screen.getByLabelText('Filter by doctor'), { target: { value: 'doctor-maya-chen' } })
+    expect(within(patientList).getByText('Taylor Quinn')).toBeInTheDocument()
+    expect(within(patientList).queryByText('Taylor Stone')).not.toBeInTheDocument()
+    expect(within(patientList).queryByText('Riley Quinn')).not.toBeInTheDocument()
+
+    fireEvent.change(idFilter, { target: { value: 'no-match' } })
+    expect(within(patientList).getByText('No matching patients. Register a patient to get started.')).toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: 'Clear patient ID filter' }))
+    expect(within(patientList).getByText('Taylor Quinn')).toBeInTheDocument()
+    expect(within(patientList).getByText('Taylor Stone')).toBeInTheDocument()
+  })
+
   it('avoids a colliding generated patient ID', () => {
     const dateNow = vi.spyOn(Date, 'now').mockReturnValue(123)
     const random = vi.spyOn(Math, 'random').mockReturnValue(0.5)

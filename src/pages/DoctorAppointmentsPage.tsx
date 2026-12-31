@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useRecords } from '../app/useRecords'
+import { Field, Form, Textarea } from '../components/FormControls'
 import PageHeading from '../components/PageHeading'
 import { getValidDemoSession } from '../services/demoSession'
 import { completeAppointment, declineAppointment } from '../services/appointments'
@@ -114,20 +115,19 @@ function DoctorAppointmentsPage() {
                         </button>
                       </div>
                       {decliningAppointmentId === appointment.id && (
-                        <form
+                        <Form
                           className="appointment-decline-form"
                           onSubmit={(event) => {
                             event.preventDefault()
                             handleDecline(appointment.id)
                           }}
                         >
-                          <label className="field">
-                            Message to patient (optional)
-                            <textarea
+                          <Field label="Message to patient (optional)">
+                            <Textarea
                               onChange={(event) => setDeclineMessage(event.target.value)}
                               value={declineMessage}
                             />
-                          </label>
+                          </Field>
                           {actionError && <p className="form-error" role="alert">{actionError}</p>}
                           <div className="appointment-card-actions">
                             <button className="button button-primary" type="submit">Confirm decline</button>
@@ -143,7 +143,7 @@ function DoctorAppointmentsPage() {
                               Cancel
                             </button>
                           </div>
-                        </form>
+                        </Form>
                       )}
                     </>
                   )}

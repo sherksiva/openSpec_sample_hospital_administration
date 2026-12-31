@@ -1,6 +1,7 @@
 import { useMemo, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { useRecords } from '../../app/useRecords'
+import { Field, Form, Input, Select } from '../../components/FormControls'
 import type { Patient } from './types'
 
 const noPatients: Patient[] = []
@@ -20,6 +21,7 @@ function PatientLookup() {
   const [searchParams] = useSearchParams()
   const [patientIdQuery, setPatientIdQuery] = useState(searchParams.get('patientId') ?? '')
   const [patientNameQuery, setPatientNameQuery] = useState('')
+  const [patientListIdFilter, setPatientListIdFilter] = useState('')
   const [doctorFilter, setDoctorFilter] = useState('')
   const [selectedPatientOverride, setSelectedPatientOverride] = useState<{ id: string | null } | null>(null)
   const [lookupError, setLookupError] = useState<string | null>(null)
@@ -39,11 +41,13 @@ function PatientLookup() {
     && assignmentChoice.patientId === selectedPatient.id
     ? assignmentChoice.doctorId
     : selectedPatient?.doctorId ?? ''
+  const normalizedPatientListIdFilter = patientListIdFilter.trim().toLowerCase()
   const visiblePatients = useMemo(() => patients.filter((patient) => {
+    const matchesId = patient.id.toLowerCase().includes(normalizedPatientListIdFilter)
     const matchesName = patient.fullName.toLowerCase().includes(patientNameQuery.trim().toLowerCase())
     const matchesDoctor = !doctorFilter || patient.doctorId === doctorFilter
-    return matchesName && matchesDoctor
-  }), [patients, patientNameQuery, doctorFilter])
+    return matchesId && matchesName && matchesDoctor
+  }), [patients, normalizedPatientListIdFilter, patientNameQuery, doctorFilter])
 
   function handleLookup(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -103,18 +107,17 @@ function PatientLookup() {
           <h2 id="patient-id-lookup-title">Look up by patient ID</h2>
           <p>Enter the ID shown when the patient was registered.</p>
         </div>
-        <form className="lookup-form" noValidate onSubmit={handleLookup}>
-          <label className="field">
-            <span>Patient ID</span>
-            <input
+        <Form className="lookup-form" noValidate onSubmit={handleLookup}>
+          <Field label="Patient ID">
+            <Input
               aria-required="true"
               onChange={(event) => setPatientIdQuery(event.target.value)}
-              placeholder="e.g. CGH-..."
+              placeholder="e.g. Scan patient ID from QR code..."
               value={patientIdQuery}
             />
-          </label>
+          </Field>
           <button className="button button-primary" type="submit">Find patient</button>
-        </form>
+        </Form>
         {lookupError && (
           <div className="lookup-error" role="alert">
             <span>{lookupError}</span>
@@ -132,10 +135,9 @@ function PatientLookup() {
             </div>
             <Link className="text-link" to="/patients/new">Register new</Link>
           </div>
-          <label className="field patient-search-field">
-            <span>Search by patient name</span>
+          <Field className="patient-search-field" label="Search by patient name">
             <span className="patient-search-control">
-              <input
+              <Input
                 onChange={(event) => setPatientNameQuery(event.target.value)}
                 placeholder="Type a patient name"
                 value={patientNameQuery}
@@ -150,16 +152,33 @@ function PatientLookup() {
                 Clear
               </button>
             </span>
-          </label>
-          <label className="field patient-filter-field">
-            <span>Filter by doctor</span>
-            <select onChange={(event) => setDoctorFilter(event.target.value)} value={doctorFilter}>
+          </Field>
+          <Field className="patient-search-field" label="Filter by patient ID">
+            <span className="patient-search-control">
+              <Input
+                onChange={(event) => setPatientListIdFilter(event.target.value)}
+                placeholder="Type part of a patient ID"
+                value={patientListIdFilter}
+              />
+              <button
+                aria-label="Clear patient ID filter"
+                className="button button-secondary"
+                disabled={!patientListIdFilter}
+                onClick={() => setPatientListIdFilter('')}
+                type="button"
+              >
+                Clear
+              </button>
+            </span>
+          </Field>
+          <Field className="patient-filter-field" label="Filter by doctor">
+            <Select onChange={(event) => setDoctorFilter(event.target.value)} value={doctorFilter}>
               <option value="">All doctors</option>
               {records?.doctors.map((doctor) => (
                 <option key={doctor.id} value={doctor.id}>{doctor.name}</option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </Field>
           <div className="patient-list">
             {visiblePatients.map((patient) => {
               const doctor = records?.doctors.find((item) => item.id === patient.doctorId)
@@ -220,10 +239,9 @@ function PatientLookup() {
                   <p>No export history is available for this patient.</p>
                 )}
               </section>
-              <form className="assignment-form" onSubmit={saveAssignment}>
-                <label className="field">
-                  <span>Assign a doctor</span>
-                  <select
+              <Form className="assignment-form" onSubmit={saveAssignment}>
+                <Field label="Assign a doctor">
+                  <Select
                     onChange={(event) => setAssignmentChoice({
                       patientId: selectedPatient.id,
                       doctorId: event.target.value,
@@ -234,13 +252,13 @@ function PatientLookup() {
                     {records?.doctors.map((doctor) => (
                       <option key={doctor.id} value={doctor.id}>{doctor.name} · {doctor.specialty}</option>
                     ))}
-                  </select>
-                </label>
+                  </Select>
+                </Field>
                 <button className="button button-primary" type="submit">Save assignment</button>
                 {assignmentNotice?.patientId === selectedPatient.id && (
                   <p className="success-inline" role="status">{assignmentNotice.message}</p>
                 )}
-              </form>
+              </Form>
             </>
           ) : (
             <p className="empty-state">Find or select a patient to view their details.</p>

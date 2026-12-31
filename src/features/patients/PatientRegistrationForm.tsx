@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useRecords } from '../../app/useRecords'
+import { Field, Form, Input } from '../../components/FormControls'
 import { createPatientId } from '../../services/ids'
 import type { Patient } from './types'
 
@@ -68,29 +69,26 @@ function PatientRegistrationForm() {
           </Link>
         </div>
       )}
-      <form className="record-form" noValidate onSubmit={handleSubmit}>
-        <label className="field">
-          <span>Patient name</span>
-          <input
+      <Form className="record-form" noValidate onSubmit={handleSubmit}>
+        <Field label="Patient name">
+          <Input
             autoComplete="name"
             aria-required="true"
             onChange={(event) => setFullName(event.target.value)}
             placeholder="Full name"
             value={fullName}
           />
-        </label>
-        <label className="field">
-          <span>Date of birth</span>
-          <input
+        </Field>
+        <Field label="Date of birth">
+          <Input
             aria-required="true"
             onChange={(event) => setDateOfBirth(event.target.value)}
             type="date"
             value={dateOfBirth}
           />
-        </label>
-        <label className="field">
-          <span>Contact number</span>
-          <input
+        </Field>
+        <Field label="Contact number">
+          <Input
             autoComplete="tel"
             aria-required="true"
             onChange={(event) => setPhone(event.target.value)}
@@ -98,13 +96,13 @@ function PatientRegistrationForm() {
             type="tel"
             value={phone}
           />
-        </label>
+        </Field>
         {validationError && <p className="form-error" role="alert">{validationError}</p>}
         <div className="form-actions">
           <button className="button button-primary" type="submit">Register patient</button>
           <Link className="button button-secondary" to="/patients/lookup">Cancel</Link>
         </div>
-      </form>
+      </Form>
     </section>
   )
 }

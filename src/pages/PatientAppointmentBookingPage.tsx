@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useRecords } from '../app/useRecords'
+import { Field, Input, Select, Textarea } from '../components/FormControls'
 import PageHeading from '../components/PageHeading'
 import { getValidDemoSession } from '../services/demoSession'
 import { bookAppointment, getOpenAppointmentSlots } from '../services/appointments'
@@ -53,9 +54,8 @@ function PatientAppointmentBookingPage() {
       <section className="content-section form-panel" aria-label="Book an appointment">
         <p className="appointment-time-note">All appointment times are India Standard Time (IST).</p>
         <div className="record-form">
-          <label className="field">
-            Select doctor
-            <select
+          <Field label="Select doctor">
+            <Select
               onChange={(event) => {
                 setDoctorId(event.target.value)
                 setFeedback('')
@@ -70,23 +70,21 @@ function PatientAppointmentBookingPage() {
                   {candidate.availability === 'unavailable' ? ' (Unavailable)' : ''}
                 </option>
               ))}
-            </select>
-          </label>
-          <label className="field">
-            Message for the doctor (optional)
-            <textarea
+            </Select>
+          </Field>
+          <Field label="Message for the doctor (optional)">
+            <Textarea
               onChange={(event) => setPatientMessage(event.target.value)}
               value={patientMessage}
             />
-          </label>
-          <label className="field">
-            Appointment date
-            <input onChange={(event) => {
+          </Field>
+          <Field label="Appointment date">
+            <Input onChange={(event) => {
               setDate(event.target.value)
               setFeedback('')
               setError('')
             }} type="date" value={date} />
-          </label>
+          </Field>
         </div>
         {feedback && <p className="appointment-feedback" role="status">{feedback}</p>}
         {error && <p className="form-error" role="alert">{error}</p>}

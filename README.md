@@ -85,7 +85,7 @@ The add-doctor form collects the doctor's name, specialty or type, and availabil
 
 **Route:** `/patients/lookup`
 
-Patient entry supports lookup by ID, search by name, doctor filtering, and doctor assignment.
+Patient entry supports exact lookup by ID, live register filtering by partial ID or name, doctor filtering, and doctor assignment. Active register filters are combined.
 
 <img src="src/assets/Patient_Lookup.png" width="900" alt="Patient lookup showing selected patient details and export history">
 
@@ -115,7 +115,7 @@ The print workflow opens the browser print dialog for PDF or printer output and 
 - **Doctor directory (`/doctors`)** begins with five sample doctors, shows specialty and availability, and lets staff mark doctors available or unavailable.
 - **Add doctor (`/doctors/new`)** collects the doctor's name, type, and availability with basic required-field validation.
 - **Register a patient (`/patients/new`)** collects name, date of birth, and contact number, then creates and displays a unique patient ID.
-- **Patient entry (`/patients/lookup`)** finds a patient by ID, offers registration for unknown IDs, searches by name, filters by assigned doctor, and lets staff assign a doctor.
+- **Patient entry (`/patients/lookup`)** finds a patient by exact ID and offers registration when there is no match. The patient register can be filtered live by partial ID, name, and assigned doctor; active filters are combined.
 - **Patient history (`/patients/history`)** searches patients by name, then displays dated monitoring notes and recorded medicine details. New entries default to today's date (which staff can change) and automatically capture and display the local time as **Event time** when saved. The time is not manually editable. Each saved entry can be edited or deleted using its Manage controls; older entries without a recorded time remain readable. Entries may share a date and remain separate. Notes may include optional medicine name, dose, and instructions. Staff can print all patient histories and use the browser print dialog to save them as a PDF; each successful export is timestamped and added to every patient's export history.
 - **Patient export history** is available in the Patient details panel, newest first. Export history timestamps are stored with each patient in this browser.
 - **Demo sign-in (`/login`)** selects an existing doctor or registered patient record; it is not credential-based authentication. Appointment routes require the matching demo role.
@@ -148,6 +148,8 @@ Medicine information is displayed as user-entered history only; the app does not
 | `src/app/RecordsProvider.test.tsx` | Verifies browser-storage read failures are shown to the user. |
 | `src/app/HospitalWorkflow.test.tsx` | Verifies registration, doctor assignment, history, dashboard updates, and persistence across reload. |
 | `src/components/AppLayout.tsx` | Shared Cedar Grove branding, navigation, page outlet, and demo disclaimer. |
+| `src/components/FormControls.tsx` | Shared native form, labeled field, input, select, and textarea components. |
+| `src/components/FormControls.test.tsx` | Verifies shared form-control labels, native semantics, and prop forwarding. |
 | `src/components/PageHeading.tsx` | Shared heading layout for route pages. |
 | `src/pages/HomePage.tsx` | Lazy route entry for the dashboard. |
 | `src/pages/SignInPage.tsx` | Local demo identity picker for doctors and registered patients. |

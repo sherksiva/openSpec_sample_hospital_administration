@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, Navigate } from 'react-router-dom'
 import { useRecords } from '../app/useRecords'
+import { Field, Form, Select } from '../components/FormControls'
 import type { DemoSession } from '../features/auth/types'
 import PageHeading from '../components/PageHeading'
 import { getValidDemoSession, signInDemoUser } from '../services/demoSession'
@@ -41,10 +42,9 @@ function SignInPage() {
         <p className="demo-notice" role="note">
           This local demo does not verify credentials and is not suitable for protecting real patient information.
         </p>
-        <form className="record-form" onSubmit={handleSubmit}>
-          <label className="field">
-            Account type
-            <select
+        <Form className="record-form" onSubmit={handleSubmit}>
+          <Field label="Account type">
+            <Select
               onChange={(event) => {
                 setRole(event.target.value as DemoSession['role'])
                 setUserId('')
@@ -54,19 +54,18 @@ function SignInPage() {
             >
               <option value="doctor">Doctor</option>
               <option value="patient">Patient</option>
-            </select>
-          </label>
-          <label className="field">
-            {role === 'doctor' ? 'Doctor account' : 'Patient account'}
-            <select onChange={(event) => setUserId(event.target.value)} value={userId}>
+            </Select>
+          </Field>
+          <Field label={role === 'doctor' ? 'Doctor account' : 'Patient account'}>
+            <Select onChange={(event) => setUserId(event.target.value)} value={userId}>
               <option value="">Select an account</option>
               {accounts.map((account) => (
                 <option key={account.id} value={account.id}>
                   {role === 'doctor' && 'name' in account ? account.name : 'fullName' in account ? account.fullName : ''}
                 </option>
               ))}
-            </select>
-          </label>
+            </Select>
+          </Field>
           {role === 'patient' && accounts.length === 0 && (
             <p className="empty-state">
               No patient records are available. <Link to="/patients/new">Register a patient record</Link> first.
@@ -76,7 +75,7 @@ function SignInPage() {
           <button className="button button-primary" disabled={!userId || !records} type="submit">
             Sign in
           </button>
-        </form>
+        </Form>
       </section>
     </>
   )

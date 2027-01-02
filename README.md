@@ -136,6 +136,13 @@ The print workflow opens the browser print dialog for PDF or printer output and 
 
 Medicine information is displayed as user-entered history only; the app does not recommend or interpret treatment.
 
+## App Video
+
+
+https://github.com/user-attachments/assets/caed7446-ffdb-42e2-94b7-777ca902b864
+
+
+
 ## Project structure
 
 | File or folder | Purpose |
